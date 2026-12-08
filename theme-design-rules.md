@@ -97,6 +97,15 @@ Glow, inset or gradient looks are allowed (change all `--shadow-*` tokens togeth
 
 Pressed shadows must be **smaller** than their resting version (the button moves 2px toward it on `:active`).
 
+### Celebration (line complete / victory)
+Fireworks are drawn on a canvas (`src/Fireworks.ts`) that reads these tokens at each burst.
+| Token | Meaning |
+| :--- | :--- |
+| `--firework-color-1..4` | Particle palette (default: primary, cream, success, text) |
+| `--firework-particles` / `--firework-speed` / `--firework-gravity` / `--firework-duration` | Unitless numbers: particles per burst, px/s, px/s², lifetime in ms |
+| `--firework-shape` | `circle`, `square` or `star` |
+| `--celebrate-flash` / `--celebrate-ring` / `--celebrate-shake` | Screen flash colour, shockwave/winning-cell ring colour, shake amplitude (`0px` disables) |
+
 ## 4. Compatibility checklist (every theme must pass)
 
 - [ ] **Contrast (WCAG AA, 4.5:1)** for: `--text-primary` on `--bg-canvas`, `--bg-surface` and `--bg-surface-hover`; `--text-secondary` on `--bg-canvas` and `--bg-surface`; `--brand-on-primary` on `--brand-primary`; `--text-on-cream` on `--brand-cream`; `--text-on-cell-free` on `--bg-cell-free`; `--text-primary` on `--bg-cell-selected`.

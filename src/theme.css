@@ -68,6 +68,20 @@
   --title-tilt: -1.5deg;
   --sticker-tilt: -2deg;
 
+  /* Celebration (line complete / victory fireworks) */
+  --firework-color-1: var(--brand-primary);
+  --firework-color-2: var(--brand-cream);
+  --firework-color-3: var(--success);
+  --firework-color-4: var(--text-primary);
+  --firework-particles: 36;     /* particles per burst */
+  --firework-speed: 320;        /* px/s initial burst speed */
+  --firework-gravity: 380;      /* px/s² */
+  --firework-duration: 1400;    /* ms, particle lifetime */
+  --firework-shape: circle;     /* circle | square | star */
+  --celebrate-flash: color-mix(in srgb, var(--brand-cream) 35%, transparent);
+  --celebrate-ring: var(--success);
+  --celebrate-shake: 6px;
+
   /* Motion */
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --speed: 150ms;

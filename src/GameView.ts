@@ -1,5 +1,6 @@
 import BingoCard from './BingoCard'
 import { Cell } from './classes'
+import Fireworks from './ux-logic/Fireworks'
 
 export default class GameView {
   private grid = document.getElementById('bingoGrid')!
@@ -9,6 +10,9 @@ export default class GameView {
   private victoryScreen = document.getElementById('victoryScreen')!
   private cellElements: HTMLElement[] = []
   private timers = new Set<ReturnType<typeof setTimeout>>()
+  private lineToast = document.getElementById('lineToast')!
+  private lineToastSub = document.getElementById('lineToastSub')!
+  private fireworks = new Fireworks()
   private messageTimer?: ReturnType<typeof setTimeout>
 
   constructor(onCellClick: (index: number) => void) {
@@ -22,6 +26,7 @@ export default class GameView {
     this.timers.forEach(clearTimeout)
     this.timers.clear()
     clearTimeout(this.messageTimer)
+    this.fireworks.clear()
     this.successMessage.classList.add('hidden')
     this.victoryScreen.style.display = 'none'
     document.body.style.overflow = ''
@@ -44,8 +49,8 @@ export default class GameView {
     element.addEventListener('animationend', () => element.classList.remove('glow-click'), { once: true })
 
     completedLines.forEach(line => this.animateLine(line))
-    if (completedLines.length > 0) this.flashLineMessage()
-    if (card.won) this.schedule(() => this.showVictory(), 1000)
+    if (completedLines.length > 0) this.celebrateLines(completedLines, card)
+    if (card.won) this.schedule(() => this.showVictory(), 1800)
     this.renderStatus(card)
   }
 
@@ -77,27 +82,43 @@ export default class GameView {
 
   private animateLine(line: number[]) {
     line.forEach((cellIndex, i) => {
-      this.schedule(() => {
-        const cell = this.cellElements[cellIndex]
-        cell.classList.add('winning')
-        const effect = document.createElement('div')
-        effect.className = 'line-complete-effect glow-click'
-        cell.style.position = 'relative'
-        cell.appendChild(effect)
-        this.schedule(() => effect.remove(), 500)
-      }, i * 50)
+      const cell = this.cellElements[cellIndex]
+      cell.style.setProperty('--wave-delay', `${i * 0.08}s`)
+      cell.classList.add('winning')
+      const effect = document.createElement('div')
+      effect.className = 'line-complete-effect'
+      effect.style.animationDelay = `${i * 0.08}s`
+      cell.appendChild(effect)
+      this.schedule(() => effect.remove(), 1200)
     })
-    this.schedule(() => line.forEach(i => this.cellElements[i].classList.remove('winning')), 1000)
+    this.schedule(() => line.forEach(i => this.cellElements[i].classList.remove('winning')), 2000)
   }
 
-  private flashLineMessage() {
+  private celebrateLines(lines: number[][], card: BingoCard) {
+    this.lineToast.textContent = lines.length > 1 ? `${lines.length} LIGNES !` : 'LIGNE COMPLÈTE !'
+    this.lineToastSub.textContent = card.won ? 'GRILLE TERMINÉE' : `Lignes : ${card.lineCount}`
     clearTimeout(this.messageTimer)
+    this.successMessage.classList.add('hidden')
+    void this.successMessage.offsetWidth
     this.successMessage.classList.remove('hidden')
-    this.messageTimer = setTimeout(() => this.successMessage.classList.add('hidden'), 1000)
+    this.messageTimer = setTimeout(() => this.successMessage.classList.add('hidden'), 1900)
+
+    document.body.classList.remove('celebrating')
+    void document.body.offsetWidth
+    document.body.classList.add('celebrating')
+
+    lines.forEach((line, n) => {
+      const rects = line.map(i => this.cellElements[i].getBoundingClientRect())
+      rects.forEach((r, i) => {
+        this.schedule(() => this.fireworks.burst(r.left + r.width / 2, r.top + r.height / 2, 0.5), i * 80 + n * 150)
+      })
+    })
+    this.fireworks.celebrate(1 + Math.min(lines.length, 3) * 0.3, 3 + lines.length * 2, 180)
   }
 
   private showVictory() {
     this.victoryScreen.style.display = 'block'
+    this.fireworks.celebrate(1.6, 24, 250)
     document.body.style.overflow = 'hidden'
   }
 

@@ -48,4 +48,12 @@
 
   --bg-pattern: linear-gradient(rgba(255, 255, 255, 0.05) 50%, transparent 50%);
   --bg-pattern-size: 100% 4px;
+
+  --firework-color-1: #00F0FF;
+  --firework-color-2: #FF007F;
+  --firework-color-3: #FFE600;
+  --firework-color-4: #9D00FF;
+  --firework-shape: square;
+  --firework-particles: 44;
+  --celebrate-ring: #FF007F;
 }
