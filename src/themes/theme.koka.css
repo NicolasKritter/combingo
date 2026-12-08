@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root[data-theme="koka"] {
+  --brand-primary: #00F0FF;
+  --brand-primary-shadow: #007C86;
+  --brand-on-primary: #0D0E15;
+  --brand-cream: #FFE600;
+  --text-on-cream: #0D0E15;
+  --live: #FF007F;
+
+  --bg-canvas: #0D0E15;
+  --bg-surface: #141726;
+  --bg-surface-hover: #1F2338;
+  --bg-cell-selected: #9D00FF;
+  --bg-cell-free: #FFE600;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #A0A8C0;
+  --text-on-cell-free: #0D0E15;
+
+  --border-ink: #FF007F;
+  --border-soft: #2A3050;
+
+  --zerg: #9D00FF;
+  --success: #FFE600;
+
+  --font-display: 'Orbitron', 'Chakra Petch', sans-serif;
+  --font-ui: 'Chakra Petch', 'Orbitron', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --radius: 0px;
+  --stroke: 2px;
+  --shadow-block: 0 0 12px color-mix(in srgb, var(--brand-primary) 40%, transparent);
+  --shadow-block-pressed: 0 0 4px color-mix(in srgb, var(--brand-primary) 40%, transparent);
+  --shadow-ink: 0 0 10px color-mix(in srgb, var(--border-ink) 40%, transparent);
+  --shadow-ink-pressed: 0 0 4px color-mix(in srgb, var(--border-ink) 40%, transparent);
+
+  --cell-border: #00F0FF;
+  --cell-selected-border: #FFE600;
+  --cell-text-transform: uppercase;
+  --cell-letter-spacing: 0.04em;
+  --title-shadow: 0 0 12px color-mix(in srgb, var(--brand-primary) 60%, transparent);
+  --title-tilt: 0deg;
+  --sticker-tilt: 0deg;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --speed: 120ms;
+
+  --bg-pattern: linear-gradient(rgba(255, 255, 255, 0.05) 50%, transparent 50%);
+  --bg-pattern-size: 100% 4px;
+}

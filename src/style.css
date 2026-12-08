@@ -251,6 +251,14 @@ button { cursor: pointer; }
   100% { transform: none; }
 }
 
+.license-note {
+  margin-top: 1.5rem; text-align: center;
+  font-family: var(--font-body); font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+.license-note a { color: inherit; text-decoration: underline; }
+.license-note a:hover { color: var(--text-primary); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }

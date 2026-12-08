@@ -2,7 +2,7 @@
   "name": "cbtv-bingo",
   "version": "1.0.0",
   "description": "",
-  "license": "ISC",
+  "license": "AGPL-3.0-only",
   "author": "Nicolas Kritter",
   "type": "module",
   "main": "src/app.ts",
