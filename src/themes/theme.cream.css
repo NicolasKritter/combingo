@@ -1,0 +1,13 @@
+/* Light theme: "Cream Mode". File name theme.cream.css => data-theme="cream" */
+:root[data-theme="cream"] {
+  --bg-canvas: #FFF6E5;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #FBE9C8;
+  --text-primary: #1A1013;
+  --text-secondary: #6B5A60;
+  --border-ink: #1A1013;
+  --border-soft: #D9C9A8;
+  --bg-cell-free: #1A1013;
+  --text-on-cell-free: #FFF6E5;
+  --bg-pattern: radial-gradient(rgba(26, 16, 19, 0.07) 1px, transparent 1px);
+}

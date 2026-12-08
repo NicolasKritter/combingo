@@ -97,7 +97,7 @@ function bindShare(getShareURL: () => string) {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-  initTheme(document.getElementById('themeBtn')!)
+  initTheme(document.getElementById('themeSelect') as HTMLSelectElement)
   const config = getDataFromURL()
   const seedInput = document.getElementById('seedInput') as HTMLInputElement
   seedInput.value = config.seed

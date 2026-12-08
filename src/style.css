@@ -10,6 +10,7 @@ body {
   background-image: var(--bg-pattern);
   background-size: var(--bg-pattern-size);
   min-height: 100vh;
+  overflow-x: clip; /* scaled cells during line animation must not cause horizontal scroll */
 }
 button { cursor: pointer; }
 
@@ -102,7 +103,7 @@ button { cursor: pointer; }
   text-transform: uppercase;
   letter-spacing: 0.06em;
   padding: 0.15rem 0.6rem;
-  color: #120D10;
+  color: var(--text-on-cream);
   background: var(--brand-cream);
   border: var(--stroke) solid var(--border-ink);
   transform: rotate(-2deg);
@@ -155,10 +156,10 @@ button { cursor: pointer; }
 .bingo-cell .count {
   position: absolute; top: 2px; right: 4px;
   font-size: 0.75rem; font-weight: 800;
-  background: var(--brand-cream); color: #120D10;
+  background: var(--brand-cream); color: var(--text-on-cream);
   border-radius: 999px; padding: 0 0.4rem;
 }
-.bingo-cell.winning { animation: pop 0.8s var(--ease) infinite; }
+.bingo-cell.winning { animation: pop 0.4s var(--ease) infinite; }
 @keyframes pop { 50% { transform: scale(1.07) rotate(-1deg); } }
 
 .glow-click { animation: clickPop 0.3s var(--ease); }
@@ -167,7 +168,7 @@ button { cursor: pointer; }
 .line-complete-effect {
   position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(45deg, transparent 40%, color-mix(in srgb, var(--brand-cream) 60%, transparent) 50%, transparent 60%);
-  animation: lineComplete 1s var(--ease);
+  animation: lineComplete 0.5s var(--ease);
 }
 @keyframes lineComplete {
   0% { transform: translateX(-100%); opacity: 0; }

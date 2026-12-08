@@ -84,16 +84,16 @@ export default class GameView {
         effect.className = 'line-complete-effect glow-click'
         cell.style.position = 'relative'
         cell.appendChild(effect)
-        this.schedule(() => effect.remove(), 1000)
-      }, i * 100)
+        this.schedule(() => effect.remove(), 500)
+      }, i * 50)
     })
-    this.schedule(() => line.forEach(i => this.cellElements[i].classList.remove('winning')), 2000)
+    this.schedule(() => line.forEach(i => this.cellElements[i].classList.remove('winning')), 1000)
   }
 
   private flashLineMessage() {
     clearTimeout(this.messageTimer)
     this.successMessage.classList.remove('hidden')
-    this.messageTimer = setTimeout(() => this.successMessage.classList.add('hidden'), 2000)
+    this.messageTimer = setTimeout(() => this.successMessage.classList.add('hidden'), 1000)
   }
 
   private showVictory() {

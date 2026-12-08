@@ -5,8 +5,9 @@
  * style.css (skeleton/components) never contains a raw color, font or shadow:
  * it only reads the tokens below.
  *
- * To add a theme: copy a [data-theme="..."] block, change values, and add the
- * name to THEMES in src/theme.ts. Tokens not overridden fall back to :root.
+ * This is the DEFAULT theme and defines every token. Other themes live in
+ * src/themes/theme.<name>.css and are auto-registered (see theme-design-rules.md).
+ * Tokens not overridden by a theme fall back to :root.
  */
 
 :root {
@@ -15,6 +16,7 @@
   --brand-primary-shadow: #8F0B20; /* 3D extrusion / pressed */
   --brand-on-primary: #FFF6E5;     /* text on primary */
   --brand-cream: #FFF6E5;
+  --text-on-cream: #120D10;        /* text on cream stickers/badges (must contrast with --brand-cream) */
   --live: #FF2A4B;
 
   /* Surfaces */
@@ -58,21 +60,6 @@
   /* Background texture (halftone dots); set to none to disable */
   --bg-pattern: radial-gradient(rgba(255, 246, 229, 0.05) 1px, transparent 1px);
   --bg-pattern-size: 14px 14px;
-}
-
-/* Light variant: "Cream Mode" */
-[data-theme="cream"] {
-  --bg-canvas: #FFF6E5;
-  --bg-surface: #FFFFFF;
-  --bg-surface-hover: #FBE9C8;
-  --text-primary: #1A1013;
-  --text-secondary: #6B5A60;
-  --border-ink: #1A1013;
-  --border-soft: #D9C9A8;
-  --bg-cell-free: #1A1013;
-  --text-on-cell-free: #FFF6E5;
-  --shadow-ink: 3px 3px 0 var(--border-ink);
-  --bg-pattern: radial-gradient(rgba(26, 16, 19, 0.07) 1px, transparent 1px);
 }
 
 /* Expose tokens to Tailwind utilities (bg-surface, text-secondary, font-display...) */
