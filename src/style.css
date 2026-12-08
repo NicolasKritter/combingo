@@ -26,7 +26,8 @@ button { cursor: pointer; }
   letter-spacing: 0.06em;
   padding: 0.5rem 1.25rem;
   color: var(--brand-on-primary);
-  background: var(--brand-primary);
+  background-color: var(--brand-primary);
+  background-image: var(--accent-bg-image);
   border: var(--stroke) solid var(--border-ink);
   border-radius: var(--radius);
   box-shadow: var(--shadow-block);
@@ -36,17 +37,19 @@ button { cursor: pointer; }
 .btn:active { transform: translate(2px, 2px); box-shadow: var(--shadow-block-pressed); }
 .btn-ghost {
   color: var(--text-primary);
-  background: var(--bg-surface);
+  background-color: var(--bg-surface);
+  background-image: var(--panel-bg-image);
   box-shadow: var(--shadow-ink);
 }
-.btn-ghost:active { box-shadow: 1px 1px 0 var(--border-ink); }
-.btn-ghost:hover { background: var(--bg-surface-hover); }
+.btn-ghost:active { box-shadow: var(--shadow-ink-pressed); }
+.btn-ghost:hover { background-color: var(--bg-surface-hover); }
 .btn-icon { padding: 0.35rem 0.7rem; font-size: 1.25rem; line-height: 1; }
-.btn-done { background: var(--success); color: var(--text-on-cell-free); }
+.btn-done { background-color: var(--success); color: var(--text-on-cell-free); }
 
 /* ---------- Panels & inputs ---------- */
 .panel {
-  background: var(--bg-surface);
+  background-color: var(--bg-surface);
+  background-image: var(--panel-bg-image);
   border: var(--stroke) solid var(--border-ink);
   border-radius: var(--radius);
   box-shadow: var(--shadow-ink);
@@ -92,8 +95,8 @@ button { cursor: pointer; }
   color: var(--brand-primary);
   -webkit-text-stroke: 2px var(--border-ink);
   paint-order: stroke fill;
-  text-shadow: 4px 4px 0 var(--brand-primary-shadow);
-  transform: rotate(-1.5deg);
+  text-shadow: var(--title-shadow);
+  transform: rotate(var(--title-tilt));
 }
 .sticker {
   display: inline-block;
@@ -106,7 +109,7 @@ button { cursor: pointer; }
   color: var(--text-on-cream);
   background: var(--brand-cream);
   border: var(--stroke) solid var(--border-ink);
-  transform: rotate(-2deg);
+  transform: rotate(var(--sticker-tilt));
 }
 
 /* ---------- Bingo ---------- */
@@ -116,7 +119,8 @@ button { cursor: pointer; }
   text-align: center;
   padding: 0.25rem 0;
   color: var(--brand-on-primary);
-  background: var(--brand-primary);
+  background-color: var(--brand-primary);
+  background-image: var(--accent-bg-image);
   border: var(--stroke) solid var(--border-ink);
   border-radius: var(--radius);
   box-shadow: var(--shadow-block);
@@ -133,22 +137,28 @@ button { cursor: pointer; }
   font-weight: 700;
   font-size: 0.95rem;
   line-height: 1.15;
-  background: var(--bg-surface);
+  text-transform: var(--cell-text-transform);
+  letter-spacing: var(--cell-letter-spacing);
+  background-color: var(--bg-surface);
+  background-image: var(--cell-bg-image);
   color: var(--text-primary);
-  border: var(--stroke) solid var(--border-ink);
+  border: var(--stroke) solid var(--cell-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-ink);
-  transition: transform var(--speed) var(--ease), box-shadow var(--speed) var(--ease), background var(--speed) var(--ease);
+  transition: transform var(--speed) var(--ease), box-shadow var(--speed) var(--ease), background-color var(--speed) var(--ease);
 }
-.bingo-cell:hover { background: var(--bg-surface-hover); transform: translate(-1px, -1px); }
-.bingo-cell:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--border-ink); }
+.bingo-cell:hover { background-color: var(--bg-surface-hover); transform: translate(-1px, -1px); }
+.bingo-cell:active { transform: translate(2px, 2px); box-shadow: var(--shadow-ink-pressed); }
 .bingo-cell.selected {
-  background: var(--bg-cell-selected);
+  background-color: var(--bg-cell-selected);
+  background-image: var(--cell-selected-bg-image);
+  border-color: var(--cell-selected-border);
   color: var(--brand-on-primary);
   box-shadow: var(--shadow-block);
 }
 .bingo-cell.free {
-  background: var(--bg-cell-free);
+  background-color: var(--bg-cell-free);
+  background-image: var(--cell-free-bg-image);
   color: var(--text-on-cell-free);
   font-family: var(--font-display);
   font-size: 1.2rem;
@@ -195,14 +205,23 @@ button { cursor: pointer; }
 }
 
 /* ---------- Toast & victory ---------- */
+.line-popup {
+  position: fixed; inset: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+}
+.line-popup.hidden { display: none; }
 .line-toast {
   font-family: var(--font-display);
-  font-size: 2rem;
+  font-size: clamp(2rem, 8vw, 4.5rem);
+  text-align: center;
   color: var(--success);
   -webkit-text-stroke: 1.5px var(--border-ink);
   paint-order: stroke fill;
-  animation: clickPop 0.4s var(--ease);
+  text-shadow: var(--title-shadow);
+  animation: victoryScale 0.5s var(--ease), popupFadeOut 0.3s var(--ease) 0.7s forwards;
 }
+@keyframes popupFadeOut { to { opacity: 0; } }
 .victory-screen {
   position: fixed; inset: 0; z-index: 1000;
   display: flex; align-items: center; justify-content: center;

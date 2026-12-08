@@ -80,6 +80,21 @@ Fonts must be loaded by an `@import url(...)` at the **top** of `theme.css` (CSS
 | `--ease` / `--speed` | Transition easing / base duration |
 | `--bg-pattern` / `--bg-pattern-size` | Background texture; use `none` to disable |
 
+### Component skins (cells, panels, buttons, title)
+Let a theme restyle components beyond flat colours. All have a neutral default in `:root` (`none` / current look), so a theme only sets them to change the finish. Values are gradients, colours, shadows or keywords; never layout.
+| Token | Meaning |
+| :--- | :--- |
+| `--cell-bg-image` / `--cell-selected-bg-image` / `--cell-free-bg-image` | Gradient/texture layered over the idle / selected / FREE cell fill (`none` = flat). Keep it subtle at the centre so cell text still passes contrast |
+| `--cell-border` / `--cell-selected-border` | Border colour of idle / selected cells (default `--border-ink`) |
+| `--cell-text-transform` / `--cell-letter-spacing` | Cell label casing and tracking |
+| `--panel-bg-image` | Gradient over panels and ghost buttons |
+| `--accent-bg-image` | Gradient over primary buttons and B-I-N-G-O heads |
+| `--shadow-ink-pressed` | Pressed shadow of neutral elements/idle cells (must be smaller than `--shadow-ink`) |
+| `--title-shadow` | `text-shadow` of the hero title |
+| `--title-tilt` / `--sticker-tilt` | Rotation of the title / stickers |
+
+Glow, inset or gradient looks are allowed (change all `--shadow-*` tokens together). `--border-ink` may be a light "frame" colour instead of near-black if the theme's look needs it, as long as it still contrasts with canvas and surface.
+
 Pressed shadows must be **smaller** than their resting version (the button moves 2px toward it on `:active`).
 
 ## 4. Compatibility checklist (every theme must pass)
@@ -92,6 +107,7 @@ Pressed shadows must be **smaller** than their resting version (the button moves
 - [ ] Hover is distinguishable from rest: `--bg-surface-hover` ≠ `--bg-surface`.
 - [ ] `--speed` ≤ 200ms and `--ease` is snappy (no slow floaty fades). Animations already honour `prefers-reduced-motion`.
 - [ ] No token is left with an empty value, and no theme introduces a token that `:root` doesn't define.
+- [ ] Any `--cell-*-bg-image` leaves `--text-primary` / `--brand-on-primary` readable (4.5:1) at the cell centre, where text sits.
 - [ ] Looks right on: idle cell, selected cell (×1 and ×N badge), FREE cell, winning line, status panel (3 states), sidebar, victory screen, light and dark backgrounds of the share input.
 
 ## 5. How to create a new theme
@@ -112,7 +128,7 @@ Pressed shadows must be **smaller** than their resting version (the button moves
      --border-soft: #2d2247;
    }
    ```
-3. Override only the tokens that change. Derived tokens (`--shadow-*`, `--bg-cell-selected`) update automatically: `data-theme` is set on `<html>`, the same element as `:root`, so their `var()` references resolve against the theme's values. This only holds while `data-theme` stays on `<html>`; if it ever moves, derived tokens would have to be re-declared in each theme.
+3. Override only the tokens that change. Derived tokens (`--shadow-*`, `--bg-cell-selected`, `--cell-border`) update automatically: `data-theme` is set on `<html>`, the same element as `:root`, so their `var()` references resolve against the theme's values. This only holds while `data-theme` stays on `<html>`; if it ever moves, derived tokens would have to be re-declared in each theme.
 4. **That's it, there is nothing to register.** Run `pnpm dev` (or reload): the theme shows up in the in-app selector. (If the dev server was running, a newly added file may need a reload for the glob to pick it up.)
 5. Run `pnpm build` and `npx eslint src`, then walk the checklist in section 4 on every state, switching live with the selector.
 6. If you need a new token: add it to `:root` in `theme.css` with a default, document it in section 3, use it in `style.css`, and make sure all existing themes still look right without overriding it.

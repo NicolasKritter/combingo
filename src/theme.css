@@ -52,6 +52,21 @@
   --shadow-block: 4px 4px 0 var(--brand-primary-shadow);
   --shadow-block-pressed: 2px 2px 0 var(--brand-primary-shadow);
   --shadow-ink: 3px 3px 0 var(--border-ink);
+  --shadow-ink-pressed: 1px 1px 0 var(--border-ink);
+
+  /* Component skins (gradients/finish); none = flat fill */
+  --cell-bg-image: none;
+  --cell-selected-bg-image: none;
+  --cell-free-bg-image: none;
+  --cell-border: var(--border-ink);
+  --cell-selected-border: var(--border-ink);
+  --cell-text-transform: none;
+  --cell-letter-spacing: normal;
+  --panel-bg-image: none;
+  --accent-bg-image: none;
+  --title-shadow: 4px 4px 0 var(--brand-primary-shadow);
+  --title-tilt: -1.5deg;
+  --sticker-tilt: -2deg;
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0, 0, 1);

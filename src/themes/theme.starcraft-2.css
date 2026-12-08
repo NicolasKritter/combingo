@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+
+/* StarCraft II menu look: deep-space teal nebula, glassy blue panels, thin steel-blue frames, cyan glow */
+:root[data-theme="starcraft-2"] {
+  --brand-primary: #1769B0;
+  --brand-primary-shadow: #0A3C6B;
+  --brand-on-primary: #FFFFFF;
+  --brand-cream: #D8F3FF;
+  --text-on-cream: #04101F;
+  --live: #00E5FF;
+
+  --bg-canvas: #030C15;
+  --bg-surface: #08192B;
+  --bg-surface-hover: #123456;
+  --bg-cell-free: var(--brand-cream);
+
+  --text-primary: #F4FBFF;
+  --text-secondary: #8FB4CF;
+  --text-on-cell-free: #04101F;
+
+  --border-ink: #3E8CC0;
+  --border-soft: #245580;
+
+  --success: #2EE6A8;
+
+  --font-display: 'Exo 2', 'Orbitron', Impact, sans-serif;
+  --font-ui: 'Rajdhani', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --radius: 2px;
+  --stroke: 1px;
+  --speed: 120ms;
+
+  --shadow-block: 0 0 14px rgba(40, 170, 255, 0.55), inset 0 0 12px rgba(150, 225, 255, 0.35);
+  --shadow-block-pressed: 0 0 6px rgba(40, 170, 255, 0.45), inset 0 0 6px rgba(150, 225, 255, 0.25);
+  --shadow-ink: inset 0 1px 0 rgba(150, 215, 255, 0.28), inset 0 0 14px rgba(30, 120, 200, 0.28);
+  --shadow-ink-pressed: inset 0 0 8px rgba(30, 120, 200, 0.4);
+
+  --cell-bg-image: linear-gradient(180deg, rgba(110, 190, 240, 0.2) 0%, rgba(110, 190, 240, 0) 45%, rgba(0, 25, 50, 0.45) 100%);
+  --cell-selected-bg-image: linear-gradient(180deg, rgba(150, 225, 255, 0.16) 0%, rgba(150, 225, 255, 0) 45%, rgba(0, 20, 60, 0.35) 100%);
+  --cell-free-bg-image: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 60%);
+  --cell-selected-border: #7FD4FF;
+  --cell-text-transform: uppercase;
+  --cell-letter-spacing: 0.05em;
+  --panel-bg-image: linear-gradient(180deg, rgba(70, 160, 220, 0.3) 0%, rgba(30, 90, 150, 0.08) 55%, rgba(0, 20, 40, 0.3) 100%);
+  --accent-bg-image: linear-gradient(180deg, rgba(150, 225, 255, 0.3) 0%, rgba(150, 225, 255, 0) 55%);
+
+  --title-shadow: 0 0 18px rgba(0, 190, 255, 0.75);
+  --title-tilt: 0deg;
+  --sticker-tilt: 0deg;
+
+  --bg-pattern:
+    radial-gradient(ellipse 70% 45% at 25% 8%, rgba(20, 150, 160, 0.3), transparent),
+    radial-gradient(ellipse 60% 40% at 85% 90%, rgba(20, 90, 170, 0.25), transparent),
+    radial-gradient(1px 1px at 20px 30px, rgba(180, 230, 255, 0.75), transparent),
+    radial-gradient(1px 1px at 85px 95px, rgba(180, 230, 255, 0.5), transparent);
+  --bg-pattern-size: 100% 100%, 100% 100%, 120px 120px, 120px 120px;
+}
