@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+/*
+ * THEME — the only file you need to edit to re-skin the app.
+ * style.css (skeleton/components) never contains a raw color, font or shadow:
+ * it only reads the tokens below.
+ *
+ * To add a theme: copy a [data-theme="..."] block, change values, and add the
+ * name to THEMES in src/theme.ts. Tokens not overridden fall back to :root.
+ */
+
+:root {
+  /* Brand */
+  --brand-primary: #E11837;        /* crimson */
+  --brand-primary-shadow: #8F0B20; /* 3D extrusion / pressed */
+  --brand-on-primary: #FFF6E5;     /* text on primary */
+  --brand-cream: #FFF6E5;
+  --live: #FF2A4B;
+
+  /* Surfaces */
+  --bg-canvas: #120D10;
+  --bg-surface: #1C1418;
+  --bg-surface-hover: #281C22;
+  --bg-cell-selected: var(--brand-primary);
+  --bg-cell-free: var(--brand-cream);
+
+  /* Text */
+  --text-primary: #FFF6E5;
+  --text-secondary: #C4B5B9;
+  --text-on-cell-free: #120D10;
+
+  /* Lines */
+  --border-ink: #090608;
+  --border-soft: #2E2127;
+
+  /* Faction accents */
+  --terran: #3B82F6;
+  --zerg: #A855F7;
+  --protoss: #EAB308;
+  --success: #EAB308;
+
+  /* Typography */
+  --font-display: 'Bangers', 'Anton', Impact, sans-serif;
+  --font-ui: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Shape & depth */
+  --radius: 4px;
+  --stroke: 2px;
+  --shadow-block: 4px 4px 0 var(--brand-primary-shadow);
+  --shadow-block-pressed: 2px 2px 0 var(--brand-primary-shadow);
+  --shadow-ink: 3px 3px 0 var(--border-ink);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --speed: 150ms;
+
+  /* Background texture (halftone dots); set to none to disable */
+  --bg-pattern: radial-gradient(rgba(255, 246, 229, 0.05) 1px, transparent 1px);
+  --bg-pattern-size: 14px 14px;
+}
+
+/* Light variant: "Cream Mode" */
+[data-theme="cream"] {
+  --bg-canvas: #FFF6E5;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #FBE9C8;
+  --text-primary: #1A1013;
+  --text-secondary: #6B5A60;
+  --border-ink: #1A1013;
+  --border-soft: #D9C9A8;
+  --bg-cell-free: #1A1013;
+  --text-on-cell-free: #FFF6E5;
+  --shadow-ink: 3px 3px 0 var(--border-ink);
+  --bg-pattern: radial-gradient(rgba(26, 16, 19, 0.07) 1px, transparent 1px);
+}
+
+/* Expose tokens to Tailwind utilities (bg-surface, text-secondary, font-display...) */
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-hover: var(--bg-surface-hover);
+  --color-primary: var(--brand-primary);
+  --color-on-primary: var(--brand-on-primary);
+  --color-ink: var(--border-ink);
+  --color-soft: var(--border-soft);
+  --color-fg: var(--text-primary);
+  --color-fg-muted: var(--text-secondary);
+  --color-terran: var(--terran);
+  --color-zerg: var(--zerg);
+  --color-protoss: var(--protoss);
+  --color-live: var(--live);
+  --font-display: var(--font-display);
+  --font-ui: var(--font-ui);
+  --font-body: var(--font-body);
+}

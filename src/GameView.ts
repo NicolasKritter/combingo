@@ -24,11 +24,12 @@ export default class GameView {
     clearTimeout(this.messageTimer)
     this.successMessage.classList.add('hidden')
     this.victoryScreen.style.display = 'none'
-    document.body.style.overflow = 'auto'
+    document.body.style.overflow = ''
 
     this.cellElements = card.cells.map((cell) => {
       const element = document.createElement('div')
-      element.className = 'bingo-cell cursor-pointer p-3 rounded-lg text-white text-center text-sm min-h-20 flex items-center justify-center '
+      element.className = 'bingo-cell'
+      if (cell.isFree) element.classList.add('free')
       this.renderCell(element, cell)
       return element
     })
@@ -50,22 +51,28 @@ export default class GameView {
 
   private renderCell(element: HTMLElement, cell: Cell) {
     element.classList.toggle('selected', cell.counter > 0)
-    element.textContent = cell.counter > 0 ? `${cell.text} X${cell.counter}` : cell.text
+    element.replaceChildren(cell.text)
+    if (cell.counter > 1 && !cell.isFree) {
+      const count = document.createElement('span')
+      count.className = 'count'
+      count.textContent = `×${cell.counter}`
+      element.append(count)
+    }
   }
 
   private renderStatus(card: BingoCard) {
-    let status = 'ACTIVE'
-    let color = 'text-yellow-400'
+    let status = 'EN COURS'
+    let state = 'active'
     if (card.won) {
-      status = 'VICTORY!'
-      color = 'text-green-400'
+      status = 'GG !'
+      state = 'victory'
     } else if (card.lineCount > 0) {
-      status = 'LINES COMPLETE'
-      color = 'text-orange-400'
+      status = 'LIGNES !'
+      state = 'lines'
     }
     this.linesCount.textContent = String(card.lineCount)
     this.gameStatus.textContent = status
-    this.gameStatus.className = `font-bold ${color}`
+    this.gameStatus.dataset.state = state
   }
 
   private animateLine(line: number[]) {

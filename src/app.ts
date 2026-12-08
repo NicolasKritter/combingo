@@ -1,5 +1,6 @@
 import BingoCard from './BingoCard'
 import GameView from './GameView'
+import { initTheme } from './theme'
 
 const defaultItems = [
   'Tourelles', 'cacanecdote', 'funka s\'emballe au cast', 'blague de tkl', 'clip de zeratool',
@@ -51,16 +52,16 @@ function bindSidebar(onWordList: (items: string[]) => void) {
   wordListArea.value = defaultItems.join('\n')
 
   document.getElementById('openSidebarBtn')!.addEventListener('click', () => {
-    sidebar.classList.remove('-translate-x-full')
+    sidebar.classList.add('is-open')
   })
   document.getElementById('closeSidebarBtn')!.addEventListener('click', () => {
-    sidebar.classList.add('-translate-x-full')
+    sidebar.classList.remove('is-open')
   })
   document.getElementById('validateWordList')!.addEventListener('click', () => {
     const items = wordListArea.value.split('\n').map(e => e.trim()).filter(Boolean)
     if (items.length === 0) return
     onWordList(items)
-    sidebar.classList.add('-translate-x-full')
+    sidebar.classList.remove('is-open')
   })
 }
 
@@ -82,20 +83,21 @@ function bindShare(getShareURL: () => string) {
       await navigator.clipboard.writeText(shareUrlInput.value)
     } catch (err) {
       console.error('Failed to copy URL:', err)
-      alert('Failed to copy URL to clipboard')
+      alert('Impossible de copier le lien')
       return
     }
-    copyUrlBtn.textContent = 'Copied!'
-    copyUrlBtn.classList.add('bg-green-600')
+    copyUrlBtn.textContent = 'Copié !'
+    copyUrlBtn.classList.add('btn-done')
     clearTimeout(copyTimer)
     copyTimer = setTimeout(() => {
       copyUrlBtn.textContent = copyLabel
-      copyUrlBtn.classList.remove('bg-green-600')
+      copyUrlBtn.classList.remove('btn-done')
     }, 2000)
   })
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+  initTheme(document.getElementById('themeBtn')!)
   const config = getDataFromURL()
   const seedInput = document.getElementById('seedInput') as HTMLInputElement
   seedInput.value = config.seed
